@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機種変更で記録を引き継ぐ(パパママくえすと) | CHAN-NAKA WORKS</title>
+<meta name="description" content="パパママくえすとの記録を、新しい iPhone に引き継ぐ方法です。「iCloud どうき」を使う方法と、バックアップのファイルを使う方法があります。">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* このページだけの部品(手順・画面の絵) */
+  .who { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin: 28px 0 4px; }
+  .who.owner { background: color-mix(in srgb, var(--link) 15%, transparent); color: var(--link); }
+  .who.guest { background: color-mix(in srgb, #34c759 18%, transparent); color: #248a3d; }
+  @media (prefers-color-scheme: dark) { .who.guest { color: #30d158; } }
+  ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+  ol.steps > li { counter-increment: step; position: relative; padding: 18px 0 18px 44px; border-bottom: 1px solid var(--line); }
+  ol.steps > li:last-child { border-bottom: 0; }
+  ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 18px; width: 30px; height: 30px; border-radius: 50%; background: var(--link); color: #fff; font-weight: 700; text-align: center; line-height: 30px; }
+  ol.steps.guest > li::before { background: #34c759; }
+  .steps h3 { margin: 2px 0 4px; }
+  .steps p { margin: 4px 0; }
+  .warn { background: color-mix(in srgb, #ff9500 14%, transparent); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 15px; }
+  figure { margin: 12px 0 4px; }
+  figure img { height: auto; }
+  figure img, .mock { display: block; width: 100%; max-width: 300px; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { font-size: 13px; color: var(--sub); margin-top: 4px; }
+
+  /* 画面の絵(イメージ) */
+  .mock { font-size: 13px; line-height: 1.5; overflow: hidden; }
+  .mock .bar { height: 22px; }
+  /* アプリの画面(ドット絵の見た目に寄せた絵) */
+  .app { background: #6ec3f7; color: #1a2456; padding: 0 14px 16px; }
+  .app .title { font-size: 18px; font-weight: 700; margin: 4px 0 10px; display: flex; justify-content: space-between; }
+  .app .title small { font-size: 13px; font-weight: 400; color: #33407a; }
+  .app .win { background: #1a2456; color: #fff; border: 3px double #fff; padding: 10px 12px; margin: 8px 0; }
+  .app .btn { background: #ffd23f; color: #1a2456; border: 2px solid #1a2456; text-align: center; padding: 8px; margin: 10px 0 4px; font-weight: 700; }
+  .app .btn.white { background: #fff; }
+  .app .row { background: #1a2456; color: #fff; border: 3px double #fff; padding: 9px 12px; margin: 6px 0; display: flex; justify-content: space-between; }
+  .app .row b { color: #ffd23f; font-weight: 400; }
+  .app .dim { opacity: .55; }
+  /* Apple の画面(簡単にした絵) */
+  .ios { background: var(--card); color: var(--text); padding: 0 14px 16px; }
+  .ios .sheet-title { font-weight: 700; text-align: center; margin: 4px 0 12px; }
+  .ios .apps { display: flex; gap: 14px; justify-content: center; margin: 10px 0; }
+  .ios .apps div { text-align: center; font-size: 11px; color: var(--sub); }
+  .ios .apps i { display: block; width: 46px; height: 46px; border-radius: 12px; margin: 0 auto 4px; background: #c7c7cc; }
+  .ios .apps .msg i { background: #34c759; }
+  .ios .apps .mail i { background: #1e90ff; }
+  .ios .apps .copy i { background: #8e8e93; }
+  .ios .apps .msg { color: var(--text); font-weight: 700; }
+  .ios .opt { border-top: 1px solid var(--line); padding: 8px 0; color: var(--sub); font-size: 12px; }
+  .ios .to { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .ios .to span { color: var(--link); }
+  .ios .bubble { margin: 14px 0 0 auto; width: 78%; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+  .ios .bubble.left { margin: 14px auto 0 0; }
+  .ios .bubble .pic { height: 54px; background: #6ec3f7; }
+  .ios .bubble .cap2 { padding: 6px 10px; font-size: 12px; background: color-mix(in srgb, var(--line) 50%, var(--card)); }
+  .ios .send { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .ios .send i { width: 30px; height: 30px; border-radius: 50%; background: #34c759; display: block; }
+  .methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  @media (max-width: 600px) { .methods { grid-template-columns: 1fr; } }
+  .method { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .method p { margin: 4px 0; font-size: 15px; }
+  .method .method-name { font-weight: 700; font-size: 16px; }
+  .badge { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 700; color: #fff; background: var(--link); border-radius: 999px; padding: 0 8px; vertical-align: 2px; }
+  table.choice { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 15px; }
+  table.choice th, table.choice td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+  table.choice th { width: 38%; font-weight: 700; }
+  .redo h3 { margin: 18px 0 4px; font-size: 17px; }
+  .redo p, .redo ol { margin: 4px 0; }
+  .note { background: color-mix(in srgb, var(--link) 9%, transparent); border-radius: 10px; padding: 8px 14px; margin: 10px 0; font-size: 15px; }
+  .note p { margin: 4px 0; }
+  dl.parts { margin: 8px 0; font-size: 15px; }
+  dl.parts dt { font-weight: 700; margin-top: 10px; }
+  dl.parts dd { margin: 2px 0 0 0; padding-left: 12px; border-left: 3px solid var(--line); }
+
+  /* 目次(栞)。広い画面は左にいつも出す。狭い画面は左端のつまみで開く */
+  .toc { position: fixed; z-index: 10; font-size: 14px; line-height: 1.5; }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li ol { padding-left: 12px; }
+  .toc a { display: block; padding: 5px 10px; border-left: 3px solid transparent; color: var(--sub); border-radius: 0 6px 6px 0; }
+  .toc a:hover { text-decoration: none; color: var(--text); }
+  .toc a.current { color: var(--link); border-left-color: var(--link); background: color-mix(in srgb, var(--link) 9%, transparent); font-weight: 700; }
+  .toc .toc-title { font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: .06em; margin: 0 0 6px 13px; }
+  .toc-tab { display: none; }
+  html { scroll-padding-top: 16px; }
+  @media (min-width: 1160px) {
+    .toc { top: 32px; left: max(16px, calc(50% - 340px - 250px)); width: 220px; max-height: calc(100vh - 64px); overflow-y: auto; }
+  }
+  @media (max-width: 1159px) {
+    .toc { top: 0; bottom: 0; left: 0; width: min(280px, 82vw); background: var(--card); padding: 24px 12px 24px 0; overflow-y: auto;
+           box-shadow: 0 0 24px rgba(0,0,0,.18); transform: translateX(-105%); transition: transform .25s ease; }
+    .toc.open { transform: none; }
+    .toc-tab { display: block; position: fixed; z-index: 11; left: 0; top: 96px; writing-mode: vertical-rl; letter-spacing: .2em;
+               background: var(--link); color: #fff; border: 0; border-radius: 0 10px 10px 0; padding: 12px 6px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+               box-shadow: 0 2px 8px rgba(0,0,0,.2); transition: left .25s ease; }
+    .toc.open + .toc-tab { left: min(280px, 82vw); }
+    /* つまみが本文に重ならないよう、左を空ける */
+    main { padding-left: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .toc, .toc-tab { transition: none; } }
+  /* 押すところの赤い丸 */
+  figure.shot { position: relative; display: block; width: 100%; max-width: 300px; }
+  figure.shot img { max-width: 100%; }
+  .tap { position: absolute; border: 3px solid #ff3b30; border-radius: 8px; box-shadow: 0 0 0 2px rgba(255,255,255,.8); pointer-events: none; }
+  .tap-legend { display: inline-block; width: 16px; height: 11px; border: 2px solid #ff3b30; border-radius: 3px; vertical-align: -1px; margin-right: 2px; }
+  ol.sub { list-style: none; padding: 0; margin: 6px 0; }
+  ol.sub > li { margin: 12px 0; }
+  ol.sub > li::before { content: attr(data-step); display: inline-block; margin-right: 6px; font-size: 13px; font-weight: 700; color: var(--sub);
+                        border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; line-height: 1.6; }
+  @media (max-width: 600px) {
+    .doc { padding: 8px 14px 16px; }
+    ol.steps > li { padding-left: 38px; }
+  }
+  h3.redo-title { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .hl { outline: 3px solid #ff3b30; outline-offset: 2px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<nav class="toc" id="toc" aria-label="目次">
+  <p class="toc-title">目次</p>
+  <ol>
+    <li><a href="#intro">はじめに(どちらの方法にする？)</a></li>
+    <li><a href="#icloud">A. 「iCloud どうき」で引き継ぐ</a>
+      <ol>
+        <li><a href="#a-backup">1. 記録を書き出しておく</a></li>
+        <li><a href="#a-sync">2. 前の iPhone で「iCloud どうき」をオンにする</a></li>
+        <li><a href="#a-add">3. 新しい iPhone で「じぶんの たんまつを ついかする」</a></li>
+      </ol>
+    </li>
+    <li><a href="#file">B. バックアップのファイルで引き継ぐ</a>
+      <ol>
+        <li><a href="#b-export">1. 前の iPhone で書き出す</a></li>
+        <li><a href="#b-import">2. 新しい iPhone で読み込む</a></li>
+      </ol>
+    </li>
+    <li><a href="#guest">招待されて参加している人</a></li>
+    <li><a href="#trouble">うまくいかないとき</a></li>
+  </ol>
+</nav>
+<button class="toc-tab" id="toc-tab" type="button" aria-controls="toc" aria-expanded="false">目次</button>
+<main>
+  <p class="site"><a href="./">CHAN-NAKA WORKS</a> › <a href="support.html#papamamaquest">パパママくえすと</a></p>
+  <h1>機種変更で記録を引き継ぐ</h1>
+  <p class="lead">新しい iPhone に替えるときに、パパママくえすとの記録(勇者・冒険の記録・写真)を引き継ぐ方法です。iPad に替えるときも同じです。</p>
+
+  <div class="doc">
+    <h2 id="intro">はじめに(どちらの方法にする？)</h2>
+    <div class="methods">
+      <div class="method"><p class="method-name"><a href="#icloud">A. 「iCloud どうき」</a><span class="badge">おすすめ</span></p>
+        <p>前と新しい iPhone が<strong>同じ Apple ID</strong> のとき。ファイルを送る手間がなく、引き継いだあとも iCloud に記録が残ります。</p></div>
+      <div class="method"><p class="method-name"><a href="#file">B. バックアップのファイル</a></p>
+        <p>iCloud を使いたくないとき、iCloud の空きが足りないとき、Apple ID が変わるとき。</p></div>
+    </div>
+    <ul>
+      <li>どちらも、<strong>前の iPhone を初期化・下取りに出す前に</strong>行ってください。</li>
+      <li>iPhone の「クイックスタート」や iCloud バックアップで iPhone を丸ごと移したときは、アプリの記録も一緒に移ることがあります。新しい iPhone でアプリを開いて記録が見えれば、このページの手順はいりません。</li>
+    </ul>
+    <p class="meta">画面の写真は iOS 26 の iPhone のものです。赤い枠<span class="tap-legend"></span>が押すところです。iOS の版によって、見た目や言葉が少し違うことがあります。</p>
+
+    <h2 id="icloud">A. 「iCloud どうき」で引き継ぐ</h2>
+    <ol class="steps">
+      <li id="a-backup">
+        <h3>記録を書き出しておく(前の iPhone)</h3>
+        <p>念のためです。やり方は <a href="#b-export">B の手順 1</a> と同じです。</p>
+        <div class="note">引き継ぎで何かを間違えても、このファイルから元に戻せます。</div>
+      </li>
+      <li id="a-sync">
+        <h3>「iCloud どうき」をオンにする(前の iPhone)</h3>
+        <ol class="sub">
+          <li data-step="2-1">「ゆうしゃ」タブの右上の歯車を押し、「データ」の<strong>「iCloud どうき」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/share-1-settings-data.png" alt="設定の「データ」にある「iCloud どうき」の行" width="600" height="189" loading="lazy"><span class="tap" style="left:4%;top:33%;width:92%;height:59%"></span></figure></li>
+          <li data-step="2-2"><strong>「iCloud で どうきする」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/share-2-sync.png" alt="「iCloud どうき」の画面と「iCloud で どうきする」ボタン" width="600" height="398" loading="lazy"><span class="tap" style="left:4%;top:80.9%;width:92%;height:16.6%"></span></figure></li>
+          <li data-step="2-3">「どちらの きろくを つかう？」と聞かれたら、<strong>「この たんまつの きろくを つかう」</strong>を押します。聞かれなければ、次の手順へ進みます。
+            <figure class="shot"><img src="images/papamamaquest/share-1b-sync-choice.png" alt="「どちらの きろくを つかう？」の画面" width="600" height="725" loading="lazy"><span class="tap" style="left:5%;top:76%;width:85%;height:7.5%"></span></figure></li>
+        </ol>
+        <div class="note">すでに 「iCloud どうき」がオンなら、この手順はいりません。記録と写真を iCloud に送り終わるまで、しばらくかかります(写真が多いと数分以上)。送り終わるまで、アプリを開いたままにしておくと確実です。</div>
+      </li>
+      <li id="a-add">
+        <h3>「じぶんの たんまつを ついかする」を押す(新しい iPhone)</h3>
+        <ol class="sub">
+          <li data-step="3-1">新しい iPhone が、前の iPhone と<strong>同じ Apple ID</strong> で iCloud にサインインしていることを確かめます。</li>
+          <li data-step="3-2">App Store でパパママくえすとを入れて開き、最初の画面の<strong>「じぶんの たんまつを ついかする」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/share-6-first-screen.png" alt="最初の画面の「じぶんの たんまつを ついかする」ボタン" width="600" height="1304" loading="lazy"><span class="tap" style="left:4.5%;top:81.8%;width:90.5%;height:6.2%"></span></figure>
+            <div class="warn">「あたらしく ぼうけんを はじめる」は押しません。押してしまったときは「<a href="#trouble">うまくいかないとき</a>」へ。</div></li>
+          <li data-step="3-3">記録が届いて「あなたは どの なかま？」と出たら、<strong>自分</strong>を押します。</li>
+        </ol>
+        <div class="note">前の iPhone は、そのまま使い続けても大丈夫です(記録は両方でそろいます)。手放すときは、アプリを消してかまいません。iCloud の記録は残ります。</div>
+      </li>
+    </ol>
+
+    <h2 id="file">B. バックアップのファイルで引き継ぐ</h2>
+    <ol class="steps">
+      <li id="b-export">
+        <h3>記録を書き出す(前の iPhone)</h3>
+        <ol class="sub">
+          <li data-step="1-1">「ゆうしゃ」タブの右上の歯車を押し、「データ」の<strong>「データを かきだす」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/redo-1-data.png" alt="設定の「データ」の「データを かきだす」ボタン" width="600" height="420" loading="lazy"><span class="tap" style="left:4%;top:43.3%;width:92%;height:15.7%"></span></figure></li>
+          <li data-step="1-2"><strong>「ファイルを ほぞん・おくる」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/backup-2-ready.png" alt="「ファイルを ほぞん・おくる」ボタン" width="600" height="325" loading="lazy"><span class="tap" style="left:4%;top:56.2%;width:92%;height:19.4%"></span></figure></li>
+          <li data-step="1-3">新しい iPhone に届く場所へ送ります。
+            <ul>
+              <li>同じ Apple ID なら: <strong>「"ファイル"に保存」</strong>を押し、<strong>「iCloud Drive」</strong>を選んで「保存」を押します。</li>
+              <li>Apple ID が違う・iCloud を使わないなら: <strong>AirDrop</strong> で新しい iPhone に送ります。</li>
+            </ul>
+            <figure class="shot"><img src="images/papamamaquest/backup-3-save.png" alt="共有の画面の「ファイルに保存」ボタン" width="600" height="549" loading="lazy"><span class="tap" style="left:30%;top:65.9%;width:18.1%;height:29.5%"></span></figure></li>
+        </ol>
+        <div class="note">ファイルの名前は「PapaMamaQuest-(日付)」です。写真も入っているので、大きなファイルになることがあります。動画は最初の 1 コマだけが入り、再生には写真アプリに動画が残っている必要があります。</div>
+      </li>
+      <li id="b-import">
+        <h3>読み込む(新しい iPhone)</h3>
+        <ol class="sub">
+          <li data-step="2-1">App Store でパパママくえすとを入れて開き、最初の画面の<strong>「バックアップから よみこむ」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/share-6-first-screen.png" alt="最初の画面の「バックアップから よみこむ」ボタン" width="600" height="1304" loading="lazy"><span class="tap" style="left:4.5%;top:88.1%;width:90.5%;height:6.2%"></span></figure></li>
+          <li data-step="2-2">手順 1 で保存・送ったファイル(「PapaMamaQuest-(日付)」)を押します。iCloud Drive に保存したときは「ブラウズ」の「iCloud Drive」、AirDrop で受け取ったときは「ダウンロード」の中にあります。</li>
+          <li data-step="2-3">「バックアップから よみこみますか？」と出たら、勇者の名前と冒険の数を確かめて、<strong>「よみこむ」</strong>を押します。</li>
+        </ol>
+        <div class="note">あとで「iCloud どうき」をオンにすれば、ほかの端末ともそろえられます。</div>
+      </li>
+    </ol>
+
+    <h2 id="guest">招待されて参加している人</h2>
+    <p>家族に「なかま」として招待されて参加している人は、記録は<strong>招待した人の iCloud</strong> にあります。新しい iPhone(同じ Apple ID)でアプリを入れたら、最初の画面のボタンは押さずに、<strong>前に届いた招待のリンク</strong>をもう一度開いて「さんかする」を押します。</p>
+    <div class="note">リンクが見つからないときは、招待した人に、もう一度招待してもらいます(<a href="papamamaquest-share.html#second">家族と記録を共有する</a>)。</div>
+
+    <h2 id="trouble">うまくいかないとき</h2>
+    <h3 class="redo-title">「iCloud に きろくが ないよ」と出る</h3>
+    <p>前の iPhone で、まだ送り終わっていないか、Apple ID が違います。前の iPhone でアプリを開いて少し待ってから、もう一度「じぶんの たんまつを ついかする」を押します。</p>
+    <h3 class="redo-title">新しい iPhone で「あたらしく ぼうけんを はじめる」を押してしまった</h3>
+    <ol class="sub">
+      <li data-step="1">新しい iPhone で、設定の「データ」の<strong>「iCloud どうき」</strong>→<strong>「iCloud で どうきする」</strong>を押します。</li>
+      <li data-step="2">「どちらの きろくを つかう？」と出たら、<strong>「iCloud の きろくを つかう」</strong>を押します。
+        <figure class="shot"><img src="images/papamamaquest/share-1b-sync-choice.png" alt="「どちらの きろくを つかう？」の画面" width="600" height="725" loading="lazy"><span class="tap" style="left:5%;top:66.2%;width:85%;height:7.5%"></span></figure></li>
+    </ol>
+    <p>B の方法なら、設定の「データ」の<strong>「バックアップから よみこむ」</strong>から、ファイルを読み込みます。</p>
+    <h3 class="redo-title">「この ファイルは ひらけなかった…」と出る</h3>
+    <p>ファイルが途中までしか届いていない可能性があります。前の iPhone で、もう一度書き出して送ります。「あたらしい バージョンの アプリで つくった ファイルだよ」と出たときは、新しい iPhone のアプリを App Store でアップデートします。</p>
+    <h3 class="redo-title">それでも引き継げない</h3>
+    <p><a href="support.html">サポート・お問い合わせ</a>からご連絡ください。記録の内容やお子さんの写真は送らないでください。</p>
+  </div>
+
+  <footer>
+    <nav><a href="./">トップ</a><a href="support.html">サポート・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></nav>
+    © 2026 CHAN-NAKA WORKS
+  </footer>
+</main>
+<script>
+  // 目次: 狭い画面ではつまみで開け閉めし、いま読んでいる所に印を付ける
+  (() => {
+    const toc = document.getElementById('toc'), tab = document.getElementById('toc-tab');
+    const setOpen = (open) => { toc.classList.toggle('open', open); tab.setAttribute('aria-expanded', open); tab.textContent = open ? '閉じる' : '目次'; };
+    tab.addEventListener('click', () => setOpen(!toc.classList.contains('open')));
+    toc.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    const links = [...toc.querySelectorAll('a')];
+    const targets = links.map(a => document.getElementById(a.hash.slice(1)));
+    const mark = () => {
+      let cur = 0;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < 120) cur = i; });
+      links.forEach((a, i) => a.classList.toggle('current', i === cur));
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  })();
+</script>
+</body>
+</html>

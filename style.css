@@ -1,0 +1,78 @@
+/* CHAN-NAKA WORKS のサイト。見た目は A「システムの見た目」(site/README.md) */
+:root {
+  --bg: #f2f2f7;
+  --card: #ffffff;
+  --text: #1c1c1e;
+  --sub: #6c6c70;
+  --line: #e5e5ea;
+  --link: #007aff;
+  --todo: #d70015;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --text: #f2f2f7;
+    --sub: #98989f;
+    --line: #38383a;
+    --link: #0a84ff;
+    --todo: #ff6961;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: 32px 16px 56px; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.site { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--sub); margin-bottom: 12px; }
+p.site { display: block; margin: 0 0 12px; }
+.site a { color: var(--sub); }
+.logo { font-size: 30px; font-weight: 700; letter-spacing: .04em; margin: 0; line-height: 1.3; }
+h1 { font-size: 26px; line-height: 1.4; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 32px 0 8px; }
+h3 { font-size: 16px; margin: 22px 0 6px; }
+.lead { color: var(--sub); margin: 6px 0 28px; }
+.meta { color: var(--sub); font-size: 14px; }
+/* よくある質問の上の、手順のページへの入口 */
+.guide-link { border: 1px solid var(--line); border-left: 4px solid var(--link); border-radius: 10px; padding: 12px 14px; margin: 8px 0 12px; }
+.guide-link a { font-weight: 600; }
+.todo { color: var(--todo); font-weight: 700; }
+
+.cap { font-size: 13px; color: var(--sub); margin: 0 16px 6px; }
+.group { background: var(--card); border-radius: 12px; overflow: hidden; margin: 0 0 28px; }
+.group > * { display: flex; gap: 14px; align-items: center; padding: 13px 16px; border-bottom: 1px solid var(--line); color: var(--text); }
+.group > *:last-child { border-bottom: 0; }
+.group > a:hover { text-decoration: none; background: color-mix(in srgb, var(--line) 45%, transparent); }
+.group .chev { margin-left: auto; color: var(--sub); }
+.icon { width: 52px; height: 52px; border-radius: 12px; flex: none; }
+.name { font-weight: 600; }
+.tag { font-size: 13px; color: var(--sub); }
+.store { font-size: 13px; color: var(--link); }
+/* トップのアプリの下の、そのアプリのヘルプへの行(名前の位置にそろえる) */
+.group > a.sub { padding-left: 82px; font-size: 15px; }
+
+.doc { background: var(--card); border-radius: 12px; padding: 8px 20px 20px; }
+.doc ul { padding-left: 1.3em; }
+.doc li { margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+th { width: 34%; font-weight: 600; }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+@media (max-width: 480px) {
+  th, td { display: block; width: auto; padding: 4px 0; border: 0; }
+  th { padding-top: 12px; }
+  tr { display: block; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+}
+details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+details:last-of-type { border-bottom: 0; }
+summary { cursor: pointer; font-weight: 600; }
+footer { margin-top: 40px; font-size: 13px; color: var(--sub); text-align: center; }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-bottom: 8px; }

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家族と記録を共有する(パパママくえすと) | CHAN-NAKA WORKS</title>
+<meta name="description" content="パパママくえすとで、家族を「なかま」にさそって、同じ勇者の記録を一緒に見たり記録したりする方法です。">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* このページだけの部品(手順・画面の絵) */
+  .who { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin: 28px 0 4px; }
+  .who.owner { background: color-mix(in srgb, var(--link) 15%, transparent); color: var(--link); }
+  .who.guest { background: color-mix(in srgb, #34c759 18%, transparent); color: #248a3d; }
+  @media (prefers-color-scheme: dark) { .who.guest { color: #30d158; } }
+  ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+  ol.steps > li { counter-increment: step; position: relative; padding: 18px 0 18px 44px; border-bottom: 1px solid var(--line); }
+  ol.steps > li:last-child { border-bottom: 0; }
+  ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 18px; width: 30px; height: 30px; border-radius: 50%; background: var(--link); color: #fff; font-weight: 700; text-align: center; line-height: 30px; }
+  ol.steps.guest > li::before { background: #34c759; }
+  .steps h3 { margin: 2px 0 4px; }
+  .steps p { margin: 4px 0; }
+  .warn { background: color-mix(in srgb, #ff9500 14%, transparent); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 15px; }
+  figure { margin: 12px 0 4px; }
+  figure img { height: auto; }
+  figure img, .mock { display: block; width: 100%; max-width: 300px; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { font-size: 13px; color: var(--sub); margin-top: 4px; }
+
+  /* 画面の絵(イメージ) */
+  .mock { font-size: 13px; line-height: 1.5; overflow: hidden; }
+  .mock .bar { height: 22px; }
+  /* アプリの画面(ドット絵の見た目に寄せた絵) */
+  .app { background: #6ec3f7; color: #1a2456; padding: 0 14px 16px; }
+  .app .title { font-size: 18px; font-weight: 700; margin: 4px 0 10px; display: flex; justify-content: space-between; }
+  .app .title small { font-size: 13px; font-weight: 400; color: #33407a; }
+  .app .win { background: #1a2456; color: #fff; border: 3px double #fff; padding: 10px 12px; margin: 8px 0; }
+  .app .btn { background: #ffd23f; color: #1a2456; border: 2px solid #1a2456; text-align: center; padding: 8px; margin: 10px 0 4px; font-weight: 700; }
+  .app .btn.white { background: #fff; }
+  .app .row { background: #1a2456; color: #fff; border: 3px double #fff; padding: 9px 12px; margin: 6px 0; display: flex; justify-content: space-between; }
+  .app .row b { color: #ffd23f; font-weight: 400; }
+  .app .dim { opacity: .55; }
+  /* Apple の画面(簡単にした絵) */
+  .ios { background: var(--card); color: var(--text); padding: 0 14px 16px; }
+  .ios .sheet-title { font-weight: 700; text-align: center; margin: 4px 0 12px; }
+  .ios .apps { display: flex; gap: 14px; justify-content: center; margin: 10px 0; }
+  .ios .apps div { text-align: center; font-size: 11px; color: var(--sub); }
+  .ios .apps i { display: block; width: 46px; height: 46px; border-radius: 12px; margin: 0 auto 4px; background: #c7c7cc; }
+  .ios .apps .msg i { background: #34c759; }
+  .ios .apps .mail i { background: #1e90ff; }
+  .ios .apps .copy i { background: #8e8e93; }
+  .ios .apps .msg { color: var(--text); font-weight: 700; }
+  .ios .opt { border-top: 1px solid var(--line); padding: 8px 0; color: var(--sub); font-size: 12px; }
+  .ios .to { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .ios .to span { color: var(--link); }
+  .ios .bubble { margin: 14px 0 0 auto; width: 78%; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+  .ios .bubble.left { margin: 14px auto 0 0; }
+  .ios .bubble .pic { height: 54px; background: #6ec3f7; }
+  .ios .bubble .cap2 { padding: 6px 10px; font-size: 12px; background: color-mix(in srgb, var(--line) 50%, var(--card)); }
+  .ios .send { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .ios .send i { width: 30px; height: 30px; border-radius: 50%; background: #34c759; display: block; }
+  table.choice { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 15px; }
+  table.choice th, table.choice td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+  table.choice th { width: 38%; font-weight: 700; }
+  .redo h3 { margin: 18px 0 4px; font-size: 17px; }
+  .redo p, .redo ol { margin: 4px 0; }
+  .note { background: color-mix(in srgb, var(--link) 9%, transparent); border-radius: 10px; padding: 8px 14px; margin: 10px 0; font-size: 15px; }
+  .note p { margin: 4px 0; }
+  dl.parts { margin: 8px 0; font-size: 15px; }
+  dl.parts dt { font-weight: 700; margin-top: 10px; }
+  dl.parts dd { margin: 2px 0 0 0; padding-left: 12px; border-left: 3px solid var(--line); }
+
+  /* 目次(栞)。広い画面は左にいつも出す。狭い画面は左端のつまみで開く */
+  .toc { position: fixed; z-index: 10; font-size: 14px; line-height: 1.5; }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li ol { padding-left: 12px; }
+  .toc a { display: block; padding: 5px 10px; border-left: 3px solid transparent; color: var(--sub); border-radius: 0 6px 6px 0; }
+  .toc a:hover { text-decoration: none; color: var(--text); }
+  .toc a.current { color: var(--link); border-left-color: var(--link); background: color-mix(in srgb, var(--link) 9%, transparent); font-weight: 700; }
+  .toc .toc-title { font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: .06em; margin: 0 0 6px 13px; }
+  .toc-tab { display: none; }
+  html { scroll-padding-top: 16px; }
+  @media (min-width: 1160px) {
+    .toc { top: 32px; left: max(16px, calc(50% - 340px - 250px)); width: 220px; max-height: calc(100vh - 64px); overflow-y: auto; }
+  }
+  @media (max-width: 1159px) {
+    .toc { top: 0; bottom: 0; left: 0; width: min(280px, 82vw); background: var(--card); padding: 24px 12px 24px 0; overflow-y: auto;
+           box-shadow: 0 0 24px rgba(0,0,0,.18); transform: translateX(-105%); transition: transform .25s ease; }
+    .toc.open { transform: none; }
+    .toc-tab { display: block; position: fixed; z-index: 11; left: 0; top: 96px; writing-mode: vertical-rl; letter-spacing: .2em;
+               background: var(--link); color: #fff; border: 0; border-radius: 0 10px 10px 0; padding: 12px 6px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+               box-shadow: 0 2px 8px rgba(0,0,0,.2); transition: left .25s ease; }
+    .toc.open + .toc-tab { left: min(280px, 82vw); }
+    /* つまみが本文に重ならないよう、左を空ける */
+    main { padding-left: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .toc, .toc-tab { transition: none; } }
+  /* 押すところの赤い丸 */
+  figure.shot { position: relative; display: block; width: 100%; max-width: 300px; }
+  figure.shot img { max-width: 100%; }
+  .tap { position: absolute; border: 3px solid #ff3b30; border-radius: 8px; box-shadow: 0 0 0 2px rgba(255,255,255,.8); pointer-events: none; }
+  .tap-legend { display: inline-block; width: 16px; height: 11px; border: 2px solid #ff3b30; border-radius: 3px; vertical-align: -1px; margin-right: 2px; }
+  ol.sub { list-style: none; padding: 0; margin: 6px 0; }
+  ol.sub > li { margin: 12px 0; }
+  ol.sub > li::before { content: attr(data-step); display: inline-block; margin-right: 6px; font-size: 13px; font-weight: 700; color: var(--sub);
+                        border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; line-height: 1.6; }
+  @media (max-width: 600px) {
+    .doc { padding: 8px 14px 16px; }
+    ol.steps > li { padding-left: 38px; }
+  }
+  h3.redo-title { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .hl { outline: 3px solid #ff3b30; outline-offset: 2px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<nav class="toc" id="toc" aria-label="目次">
+  <p class="toc-title">目次</p>
+  <ol>
+    <li><a href="#intro">はじめに</a></li>
+    <li><a href="#owner">招待する人がやること</a>
+      <ol>
+        <li><a href="#step-backup">1. 記録を書き出しておく</a></li>
+        <li><a href="#step-sync">2. 「iCloud どうき」をオンにする</a></li>
+        <li><a href="#step-invite">3. 「なかまを さそう」を押す</a></li>
+        <li><a href="#step-message">4. 「メッセージ」を押す</a></li>
+        <li><a href="#step-send">5. 宛先を入れて送る</a></li>
+      </ol>
+    </li>
+    <li><a href="#guest">招待される人がやること</a>
+      <ol>
+        <li><a href="#step-install">1. アプリを入れる</a></li>
+        <li><a href="#step-open">2. リンクを押して参加する</a></li>
+      </ol>
+    </li>
+    <li><a href="#second">2人目を招待するとき</a></li>
+    <li><a href="#other-app">メッセージ以外で送るとき</a></li>
+    <li><a href="#video">動画も家族の端末で見る</a>
+      <ol>
+        <li><a href="#video-on">1. オプションをオンにする</a></li>
+        <li><a href="#video-download">2. 「ダウンロードする」を押す</a></li>
+        <li><a href="#video-notes">知っておいてほしいこと</a></li>
+        <li><a href="#video-off">オフにするとき</a></li>
+      </ol>
+    </li>
+    <li><a href="#trouble">うまくいかないとき</a></li>
+    <li><a href="#redo">間違えたときのやり直し</a>
+      <ol>
+        <li><a href="#redo-cloud">「iCloud の きろくを つかう」を押した</a></li>
+        <li><a href="#redo-local">「この たんまつの きろくを つかう」を押した</a></li>
+        <li><a href="#redo-new">招待された人が「あたらしく ぼうけんを はじめる」を押した</a></li>
+        <li><a href="#redo-device">招待された人が「じぶんの たんまつを ついかする」を押した</a></li>
+        <li><a href="#redo-address">違う宛先に送った</a></li>
+        <li><a href="#redo-self">違う人を自分に選んだ</a></li>
+        <li><a href="#redo-stop-sync">「iCloud どうき」をやめる</a></li>
+        <li><a href="#redo-stop-share">共有をやめる・ぬける</a></li>
+      </ol>
+    </li>
+    <li><a href="#same-id">同じ Apple ID の端末</a>
+      <ol>
+        <li><a href="#same-sync">1. 今の端末で「iCloud どうき」をオンにする</a></li>
+        <li><a href="#same-add">2. 新しい端末で「じぶんの たんまつを ついかする」</a></li>
+        <li><a href="#same-redo">間違えたとき</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<button class="toc-tab" id="toc-tab" type="button" aria-controls="toc" aria-expanded="false">目次</button>
+<main>
+  <p class="site"><a href="./">CHAN-NAKA WORKS</a> › <a href="support.html#papamamaquest">パパママくえすと</a></p>
+  <h1>家族と記録を共有する</h1>
+  <p class="lead">パパママくえすとでは、家族を「なかま」に招待すると、同じ勇者の記録を一緒に見たり、記録したりできます。パートナーや、おじいちゃん・おばあちゃんなど、<strong>別の Apple ID</strong> を使っている人を招待する方法です。</p>
+
+  <div class="doc">
+    <h2 id="intro">はじめに</h2>
+    <ul>
+      <li><strong>招待する人</strong>: 記録を持っている人(先にアプリを使い始めた人)。記録と写真は、この人の iCloud に保存されます(動画は、<a href="#video">オプション</a>をオンにしたときだけ)。</li>
+      <li><strong>招待される人</strong>: これから一緒に記録する人。</li>
+      <li>用意するもの: 招待する人の iPhone が iCloud にサインインしていること。招待される人の<strong>電話番号</strong>か、<strong>Apple ID のメールアドレス</strong>。</li>
+      <li>自分の iPhone と iPad など、<strong>同じ Apple ID の端末同士</strong>で記録をそろえるときは、招待する必要はありません(このページの一番下)。</li>
+    </ul>
+    <p class="meta">画面の写真は iOS 26 の iPhone のものです。名前やメールアドレスは書きかえてあります。赤い枠<span class="tap-legend"></span>が押すところです。「イメージ」と書いたものは、実際の画面を簡単にした絵です。iOS の版によって、見た目や言葉が少し違うことがあります。</p>
+
+    <h2 id="owner">招待する人の iPhone でやること</h2>
+    <span class="who owner">招待する人の iPhone</span>
+    <ol class="steps">
+      <li id="step-backup">
+        <h3>記録を書き出しておく</h3>
+        <ol class="sub">
+          <li data-step="1-1">「ゆうしゃ」タブの右上の歯車を押し、「データ」の<strong>「データを かきだす」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/redo-1-data.png" alt="設定の「データ」の「データを かきだす」ボタン" width="600" height="420" loading="lazy"><span class="tap" style="left:4%;top:43.3%;width:92%;height:15.7%"></span></figure></li>
+          <li data-step="1-2"><strong>「ファイルを ほぞん・おくる」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/backup-2-ready.png" alt="「ファイルを ほぞん・おくる」ボタン" width="600" height="325" loading="lazy"><span class="tap" style="left:4%;top:56.2%;width:92%;height:19.4%"></span></figure></li>
+          <li data-step="1-3"><strong>「"ファイル"に保存」</strong>を押し、保存する場所(「このiPhone内」など)を選んで「保存」を押します。<span class="meta">(実機では、ほかのアプリも並びます)</span>
+            <figure class="shot"><img src="images/papamamaquest/backup-3-save.png" alt="共有の画面の「ファイルに保存」ボタン" width="600" height="549" loading="lazy"><span class="tap" style="left:30%;top:65.9%;width:18.1%;height:29.5%"></span></figure></li>
+        </ol>
+        <div class="note">あとで設定を間違えても、このファイルから元に戻せます(「<a href="#redo">やり直し</a>」)。</div>
+      </li>
+      <li id="step-sync">
+        <h3>「iCloud どうき」をオンにする</h3>
+        <ol class="sub">
+          <li data-step="2-1">同じ「データ」の<strong>「iCloud どうき」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/share-1-settings-data.png" alt="設定の「データ」にある「iCloud どうき」の行" width="600" height="189" loading="lazy"><span class="tap" style="left:4%;top:33%;width:92%;height:59%"></span></figure></li>
+          <li data-step="2-2"><strong>「iCloud で どうきする」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/share-2-sync.png" alt="「iCloud どうき」の画面と「iCloud で どうきする」ボタン" width="600" height="398" loading="lazy"><span class="tap" style="left:4%;top:80.9%;width:92%;height:16.6%"></span></figure></li>
+          <li data-step="2-3">「どちらの きろくを つかう？」と聞かれたら、<strong>「この たんまつの きろくを つかう」</strong>を押します。聞かれなければ、次の手順へ進みます。
+            <figure class="shot"><img src="images/papamamaquest/share-1b-sync-choice.png" alt="「どちらの きろくを つかう？」の画面" width="600" height="725" loading="lazy"><span class="tap" style="left:5%;top:76%;width:85%;height:7.5%"></span></figure>
+            <div class="note">「iCloud の きろくを つかう」を押すと、この端末の記録が iCloud の記録に入れ替わります。迷ったら「やめる」を押せば、何も変わりません。間違えたときは「<a href="#redo">やり直し</a>」へ。</div></li>
+        </ol>
+        <div class="note">記録と写真を iCloud に送り終わるまで、しばらくかかります(写真が多いと数分以上)。</div>
+      </li>
+      <li id="step-invite">
+        <h3>「なかまを さそう」を押す</h3>
+        <ol class="sub">
+          <li data-step="3-1">設定の「なかま」の一番下にある<strong>「なかまを さそう」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/share-3-settings-nakama.png" alt="設定の「なかま」にある「なかまを さそう」の行" width="600" height="567" loading="lazy"><span class="tap" style="left:4%;top:78.8%;width:92%;height:19.4%"></span></figure></li>
+          <li data-step="3-2">開いた画面の下の<strong>「なかまを さそう」</strong>ボタンを押します。
+            <figure>
+              <div class="mock app" role="img" aria-label="「なかまを さそう」の画面の絵。下に黄色い「なかまを さそう」ボタンがある">
+                <div class="bar"></div>
+                <div class="title">なかまを さそう <small>とじる</small></div>
+                <div class="win">さそった相手は、同じ勇者の記録を見たり、記録したりできます。</div>
+                <div class="dim">さそいかた<br>1. さきに、せっていの…<br>2. 下の「なかまを さそう」を…</div>
+                <div class="btn hl">なかまを さそう</div>
+              </div>
+              <figcaption>イメージ</figcaption>
+            </figure></li>
+        </ol>
+        <div class="note"><strong>1人目</strong>を招待するときは、手順 4 の画面が開きます。<strong>2人目から</strong>は参加している人の一覧が開くので、「<a href="#second">2人目をさそうとき</a>」へ進みます。</div>
+      </li>
+      <li id="step-message">
+        <h3>「メッセージ」を押す</h3>
+        <p>開いた共有の画面で、<strong>「メッセージ」</strong>を押します。</p>
+        <figure class="shot"><img src="images/papamamaquest/share-4-share-sheet.png" alt="共有の画面。メッセージ・メールなどのアプリと、リンクをコピー・アクセスを追加のボタン" width="600" height="607" loading="lazy"><span class="tap" style="left:7.5%;top:43.5%;width:17.1%;height:22.7%"></span></figure>
+        <div class="note">「リンクをコピー」「アクセスを追加」は、メッセージで送るときは使いません(LINE などで送るときは「<a href="#other-app">メッセージ以外で送るとき</a>」)。</div>
+      </li>
+      <li id="step-send">
+        <h3>宛先を入れて送る</h3>
+        <ol class="sub">
+          <li data-step="5-1"><strong>「宛先」</strong>に、招待される人の電話番号か Apple ID のメールアドレスを入れます。
+            <figure class="shot"><img src="images/papamamaquest/share-5-message.png" alt="新規メッセージの画面。宛先の欄と、パパママくえすとの招待のカード、送信ボタン" width="600" height="679" loading="lazy"><span class="tap" style="left:4%;top:17.8%;width:92%;height:10.8%"></span><span class="tap" style="left:84.8%;top:91.4%;width:9.5%;height:6%"></span></figure></li>
+          <li data-step="5-2">右下の<strong>「↑」</strong>を押して送ります。</li>
+        </ol>
+        <div class="note">送ると、相手が共有の参加者に加わります。「アクセスを追加」を先に押す必要はありません。</div>
+        <div class="warn">宛先は、招待される人が iPhone・iPad で使っている Apple ID の電話番号かメールアドレスにします。違うと、リンクを開いても参加できません。</div>
+      </li>
+    </ol>
+
+    <h2 id="guest">招待される人の iPhone・iPad でやること</h2>
+    <span class="who guest">招待される人の iPhone・iPad</span>
+    <ol class="steps guest">
+      <li id="step-install">
+        <h3>アプリを入れる</h3>
+        <ol class="sub">
+          <li data-step="1-1"><strong>App Store</strong> を開き、「パパママくえすと」を検索します。</li>
+          <li data-step="1-2"><strong>「入手」</strong>を押して入れます。</li>
+          <li data-step="1-3">パパママくえすとを開きます。最初の画面が出たら、<strong>ボタンは押さずに</strong>、次の手順へ進みます。
+            <figure><img src="images/papamamaquest/share-6-first-screen.png" alt="パパママくえすとの最初の画面" width="600" height="1304" loading="lazy"></figure>
+            <div class="warn">「あたらしく ぼうけんを はじめる」は押しません。押してしまったときは「<a href="#redo-new">やり直し</a>」へ。</div></li>
+        </ol>
+      </li>
+      <li id="step-open">
+        <h3>届いたリンクを押す</h3>
+        <p>「メッセージ」アプリを開き、届いた<strong>パパママくえすとのリンク</strong>を押します。</p>
+        <figure>
+          <div class="mock ios" role="img" aria-label="メッセージに届いた招待のリンクの絵">
+            <div class="bar"></div>
+            <div class="bubble left hl"><div class="pic"></div><div class="cap2">パパママくえすと<br>icloud.com</div></div>
+          </div>
+          <figcaption>イメージ</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>「さんかする」を押す</h3>
+        <p>パパママくえすとが開いて「○○の きろくに さんかしますか？」と出たら、<strong>「さんかする」</strong>を押します。</p>
+        <figure>
+          <div class="mock app" role="img" aria-label="「ママの きろくに さんかしますか？」と「さんかする」ボタンの絵">
+            <div class="bar"></div>
+            <div class="win">ママの きろくに さんかしますか？</div>
+            <div class="btn hl">さんかする</div>
+          </div>
+          <figcaption>イメージ</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>自分を押す</h3>
+        <p>記録が届くと「あなたは どの なかま？」と出るので、<strong>自分の名前</strong>を押します。これで一緒に記録できます。</p>
+        <figure>
+          <div class="mock app" role="img" aria-label="「あなたは どの なかま？」と、なかまの一覧の絵">
+            <div class="bar"></div>
+            <div class="win">あなたは どの なかま？</div>
+            <div class="row">ママ <b>›</b></div>
+            <div class="row hl">パパ <b>›</b></div>
+          </div>
+          <figcaption>イメージ</figcaption>
+        </figure>
+        <div class="note">自分の名前がないときは、招待した人に、設定の「なかま」で足してもらいます。</div>
+      </li>
+    </ol>
+
+    <h2 id="second">2人目を招待するとき</h2>
+    <p>だれかと共有したあとは、「なかまを さそう」を押すと、参加している人の一覧が開きます。</p>
+    <ol class="steps">
+      <li>
+        <h3>「参加者を追加」を押す</h3>
+        <figure class="shot"><img src="images/papamamaquest/share-7-manage.png" alt="参加している人の一覧の画面。参加者を追加、共有オプション、リンクをコピー、共有を停止" width="600" height="1144" loading="lazy"><span class="tap" style="left:4.2%;top:51.2%;width:91.6%;height:8.2%"></span></figure>
+      </li>
+      <li>
+        <h3>「メッセージ」を押して、宛先を入れて送る</h3>
+        <p>手順 4 と同じ共有の画面が開きます。<a href="#step-message">手順 4</a>・<a href="#step-send">5</a> と同じように送ります。</p>
+      </li>
+    </ol>
+    <div class="note">「共有オプション」は変えません。「共有を停止」を押すと、全員との共有が終わります。もう一覧にいる人を、招待し直す必要はありません。</div>
+
+    <h2 id="other-app">メッセージ以外で送るとき(LINE など)</h2>
+    <p>先に相手を加えてから、リンクを送ります。</p>
+    <ol class="steps">
+      <li>
+        <h3>「アクセスを追加」を押す</h3>
+        <p>手順 4 の共有の画面(2人目からは「参加者を追加」を押したあとの画面)で、<strong>「アクセスを追加」</strong>を押します。</p>
+        <figure class="shot"><img src="images/papamamaquest/share-4-share-sheet.png" alt="共有の画面の「アクセスを追加」ボタン" width="600" height="607" loading="lazy"><span class="tap" style="left:28.4%;top:74.1%;width:20.4%;height:22.2%"></span></figure>
+      </li>
+      <li>
+        <h3>相手の電話番号かメールアドレスを入れる</h3>
+        <p>招待される人の Apple ID の電話番号かメールアドレスを入れて、相手を加えます。</p>
+      </li>
+      <li>
+        <h3>「リンクをコピー」を押して、LINE などに貼りつけて送る</h3>
+        <figure class="shot"><img src="images/papamamaquest/share-4-share-sheet.png" alt="共有の画面の「リンクをコピー」ボタン" width="600" height="607" loading="lazy"><span class="tap" style="left:5.5%;top:74.1%;width:20.4%;height:22.2%"></span></figure>
+      </li>
+    </ol>
+    <div class="warn">相手を加えずに「リンクをコピー」だけで送ると、相手はすぐには参加できません。</div>
+    <div class="note">「アクセスを追加」で加えた人は、共有の画面で「閲覧とダウンロードが可能」と出ることがあります。パパママくえすとが自動で「編集が可能」に直すので、そのままで大丈夫です(共有の画面を閉じると直ります)。</div>
+
+    <h2 id="video">動画も家族の端末で見る(オプション)</h2>
+    <p>ふだん、記録に付けた動画は、撮った人の写真アプリにあるものを流します。動画そのものは iCloud に送らないので、ほかの家族の端末では最初の 1 コマしか見えず、「この たんまつでは みられない どうがです」と出ます。</p>
+    <p>オプションをオンにすると、動画も iCloud に保存し、家族の端末でダウンロードして見られるようになります。</p>
+    <ol class="steps">
+      <li id="video-on">
+        <h3>「iCloud どうき」の画面でオプションをオンにする</h3>
+        <ol class="sub">
+          <li data-step="1-1">設定の「データ」の<strong>「iCloud どうき」</strong>を押します。</li>
+          <li data-step="1-2">「どうが」の<strong>「動画を ほかの端末で ダウンロードできるようにする」</strong>をオンにします。これまでの動画も、順に iCloud に送ります。</li>
+          <li data-step="1-3">容量を節約したいときは、<strong>「動画を 小さくして 送る」</strong>もオンにします。720p にしてから送るので、画質は下がりますが、容量をあまり使いません。オフなら元の大きさのまま送ります。</li>
+        </ol>
+        <div class="note">オプションは<strong>家族でひとつ</strong>です。だれがオン・オフしても、家族全員の端末に効きます。招待する人・招待された人のどちらが変えてもかまいません。</div>
+      </li>
+      <li id="video-download">
+        <h3>見る端末で「ダウンロードする」を押す</h3>
+        <p>記録の動画のところに「この たんまつには ない どうがです」と出たら、<strong>「ダウンロードする(大きさ)」</strong>を押します。ダウンロードが終わると、その場で流れます。</p>
+        <div class="note">ダウンロードした動画は、自分で消すまで端末に残ります。設定の「データ」の<strong>「ダウンロードした どうがを けす」</strong>で、まとめて消せます(iCloud の動画は残るので、また ダウンロードできます)。</div>
+      </li>
+    </ol>
+    <h3 class="redo-title" id="video-notes">知っておいてほしいこと</h3>
+    <ul>
+      <li><strong>容量</strong>: 動画は、だれが撮ったものも<strong>招待した人の iCloud</strong> に保存され、その人の容量を使います。写真アプリの動画とは別に保存するので、そのぶん容量が増えます。</li>
+      <li><strong>送る端末</strong>: 動画を iCloud に送るのは、その動画が写真アプリにある端末(撮った人の端末)です。<strong>Wi-Fi につながっているとき</strong>に、パパママくえすとを開いているあいだに進みます。残りの数は「iCloud どうき」の画面の「この たんまつから おくる どうが: のこり ○こ」で分かります。</li>
+      <li><strong>写真の許可</strong>: 送る端末では、パパママくえすとに写真の「フルアクセス」を許可している必要があります。</li>
+      <li><strong>ダウンロード</strong>: モバイル通信でもできます。ダウンロード中に画面が消えたり、ほかのアプリに移ったりしても続きます。</li>
+      <li><strong>消すとき</strong>: 記録や動画を消すと、iCloud に保存した動画も消えます。写真アプリの動画は消えません。</li>
+      <li><strong>バックアップのファイル</strong>: 「データを かきだす」で作るファイルには、今までどおり動画は入りません(最初の 1 コマだけ)。</li>
+    </ul>
+    <h3 class="redo-title" id="video-off">オプションをオフにするとき</h3>
+    <p>「動画を ほかの端末で ダウンロードできるようにする」をオフにすると、<strong>「iCloud に おいた どうがを けしますか？」</strong>と聞かれます。</p>
+    <ul>
+      <li><strong>けす</strong>: iCloud に保存した動画を消します。</li>
+      <li><strong>のこす</strong>: iCloud の動画は残り、ダウンロードもできます。新しい動画は送りません。</li>
+    </ul>
+    <div class="note">どちらを選んでも、写真アプリの動画は消えません。</div>
+
+    <h2 id="trouble">うまくいかないとき</h2>
+    <details>
+      <summary>メッセージが届きません。</summary>
+      <p>招待される人の端末で、「設定」→「アプリ」→「メッセージ」→「送受信」を開き、宛先にした電話番号やメールアドレスにチェックが入っているか確かめます。</p>
+      <p>それでも届かないときは、「なかまを さそう」→「リンクをコピー」で、LINE などで送り直します(宛先にした人は、もう参加者に加わっています)。</p>
+    </details>
+    <details>
+      <summary>リンクを押しても、アプリが開きません・参加できません。</summary>
+      <p>パパママくえすとが入っているか確かめ、アプリをいったん終了してから、もう一度リンクを押します。宛先にしたアドレスと端末の Apple ID が違うと、参加できません。</p>
+    </details>
+    <details>
+      <summary>参加した人の記録が、さそった人に届きません。</summary>
+      <p>参加した人の「なかまを さそう」に「いまは さそった人の きろくに かきこめない…」と出ているときは、さそった人が、パパママくえすとを一度開いてください。開くと、参加した人が記録できるように直ります。参加した人の記録は端末に残っていて、直ったあとに送られます。</p>
+    </details>
+    <details>
+      <summary>「なかまを さそう」ボタンが押せません。</summary>
+      <p>先に、手順 2 の「iCloud どうき」をオンにします。iCloud にサインインしていないと、オンにできません。</p>
+    </details>
+    <details>
+      <summary>「この たんまつでは みられない どうがです」と出て、ダウンロードできません。</summary>
+      <p>その動画が、まだ iCloud にありません。「iCloud どうき」の画面で「動画を ほかの端末で ダウンロードできるようにする」がオンか確かめます。オンなら、動画を撮った人の端末を Wi-Fi につなぎ、パパママくえすとを開いてしばらく待ちます(<a href="#video-notes">知っておいてほしいこと</a>)。</p>
+    </details>
+    <details>
+      <summary>「iCloud が いっぱいで どうがを おくれない」と出ます。</summary>
+      <p>招待した人の iCloud の空きが足りません。招待した人の iCloud の空きを増やすか、「動画を 小さくして 送る」をオンにします。空きができたら、パパママくえすとを開くと、続きから送ります。</p>
+    </details>
+    <details>
+      <summary>「写真を読む許可がないので、この端末の動画を送れません」と出ます。</summary>
+      <p>iPhone の「設定」→「アプリ」→「パパママくえすと」→「写真」を開き、「フルアクセス」を選びます。</p>
+    </details>
+
+    <h2 id="redo">間違えたときのやり直し</h2>
+    <div class="note">記録を消す・入れ替える前に、アプリはその時の記録を<strong>ファイルアプリ</strong>の「パパママくえすと」のフォルダにバックアップとして残します。多くの間違いは、このファイルから戻せます。<a href="#step-backup">手順 1</a> で書き出したファイル(「PapaMamaQuest-(日付)」)からも戻せます。</div>
+
+    <h3 class="redo-title" id="redo-cloud">「iCloud の きろくを つかう」を押してしまった</h3>
+    <ol class="sub">
+      <li data-step="1">設定の「データ」で<strong>「バックアップから よみこむ」</strong>を押します。
+        <figure class="shot"><img src="images/papamamaquest/redo-1-data.png" alt="設定の「データ」。「iCloud どうき」、データを かきだす、バックアップから よみこむ" width="600" height="420" loading="lazy"><span class="tap" style="left:4%;top:62.6%;width:92%;height:15.5%"></span></figure></li>
+      <li data-step="2">「パパママくえすと」のフォルダの、<strong>「PapaMamaQuest-iCloudにかえるまえ-(日付)」</strong>を押します。いくつかあるときは、日付が一番新しいもの。見つからないときは、手順 1 で書き出したファイルを押します。
+        <figure class="shot"><img src="images/papamamaquest/redo-2-picker.png" alt="ファイルを選ぶ画面。パパママくえすとのフォルダに、バックアップのファイルが2つある" width="600" height="491" loading="lazy"><span class="tap" style="left:3.4%;top:45.3%;width:28.2%;height:48.5%"></span></figure></li>
+      <li data-step="3">「バックアップから よみこみますか？」と出たら、<strong>「よみこむ」</strong>を押します。</li>
+    </ol>
+    <div class="note">「iCloud どうき」がオンのままなら、iCloud と、同期しているほかの端末の記録も、読み込んだ記録に入れ替わります。</div>
+
+    <h3 class="redo-title" id="redo-local">「この たんまつの きろくを つかう」を押してしまった</h3>
+    <ol class="sub">
+      <li data-step="1">前の記録が残っている端末(前に使っていた端末など)で、設定の「データ」の<strong>「データを かきだす」</strong>を押し、できたファイルをこの端末に送ります。
+        <figure class="shot"><img src="images/papamamaquest/redo-1-data.png" alt="設定の「データ」の「データを かきだす」ボタン" width="600" height="420" loading="lazy"><span class="tap" style="left:4%;top:43.3%;width:92%;height:15.7%"></span></figure></li>
+      <li data-step="2">この端末で<strong>「バックアップから よみこむ」</strong>を押し、送ったファイルを押します。</li>
+    </ol>
+
+    <h3 class="redo-title" id="redo-new">招待された人が「あたらしく ぼうけんを はじめる」を押してしまった</h3>
+    <p>そのまま、届いたリンクを押して<strong>「さんかする」</strong>を押します(<a href="#step-open">招待される人の手順 2</a> から)。</p>
+    <div class="note">作った記録は「PapaMamaQuest-なかまにさんかするまえ-(日付)」というファイルに残り、端末からは消えます。いらなければ、ファイルアプリで消してかまいません。</div>
+
+    <h3 class="redo-title" id="redo-device">招待された人が「じぶんの たんまつを ついかする」を押してしまった</h3>
+    <p>何も変わっていません。届いたリンクを押して、<a href="#step-open">招待される人の手順 2</a> から進めます。</p>
+
+    <h3 class="redo-title" id="redo-address">違う人・違うアドレスに送ってしまった</h3>
+    <ol class="sub">
+      <li data-step="1">招待する人が「なかまを さそう」を押し、一覧で<strong>間違えた人の名前</strong>を押します。
+        <figure class="shot"><img src="images/papamamaquest/share-7-manage.png" alt="参加している人の一覧の画面" width="600" height="1144" loading="lazy"><span class="tap" style="left:4.2%;top:42%;width:91.6%;height:8.5%"></span></figure></li>
+      <li data-step="2">開いた画面で、その人を外すボタン(「アクセスを削除」など)を押します。</li>
+      <li data-step="3">正しい宛先で、もう一度招待します(<a href="#second">2人目を招待するとき</a>)。</li>
+    </ol>
+
+    <h3 class="redo-title" id="redo-self">参加したときに、違う人を自分に選んでしまった</h3>
+    <ol class="sub">
+      <li data-step="1">設定の「なかま」で、<strong>本当の自分の名前</strong>を押します。
+        <figure class="shot"><img src="images/papamamaquest/share-3-settings-nakama.png" alt="設定の「なかま」の一覧" width="600" height="567" loading="lazy"><span class="tap" style="left:4%;top:34.7%;width:92%;height:19%"></span></figure></li>
+      <li data-step="2"><strong>「この なかまを じぶんに する」</strong>を押します。
+        <figure class="shot"><img src="images/papamamaquest/redo-4-member.png" alt="なかまの画面の「この なかまを じぶんに する」ボタン" width="600" height="1144" loading="lazy"><span class="tap" style="left:4%;top:86.5%;width:92%;height:5.6%"></span></figure></li>
+    </ol>
+    <div class="note">記録は変わりません。</div>
+
+    <h3 class="redo-title" id="redo-stop-sync">「iCloud どうき」をやめたい</h3>
+    <p>設定の「データ」→「iCloud どうき」で、<strong>「どうきを やめる」</strong>を押します。</p>
+    <div class="note">この端末の記録も、iCloud の記録も、そのまま残ります。</div>
+
+    <h3 class="redo-title" id="redo-stop-share">共有をやめたい・ぬけたい</h3>
+    <p><strong>招待した人</strong>: 「なかまを さそう」を押し、一覧の画面の<strong>「共有を停止」</strong>を押します。<br>
+       <strong>招待された人</strong>: 「なかまを さそう」の画面で<strong>「なかまの きろくから ぬける」</strong>を押します。</p>
+    <div class="note">招待された人の端末からは記録が見られなくなり、写しが「PapaMamaQuest-なかまのきろく-(日付)」というファイルで残ります。その端末にダウンロードした動画は消えます。招待した人の記録は残ります。</div>
+
+    <h2 id="same-id">自分の iPhone と iPad で記録をそろえたいとき</h2>
+    <p>同じ Apple ID の端末同士なら、招待する必要はありません。「なかまを さそう」も使いません。</p>
+    <ol class="steps">
+      <li id="same-sync">
+        <h3>今使っている端末で「iCloud どうき」をオンにする</h3>
+        <ol class="sub">
+          <li data-step="1-1">念のため、記録を書き出しておきます(<a href="#step-backup">招待する人の手順 1</a> と同じ)。</li>
+          <li data-step="1-2">設定の「データ」の<strong>「iCloud どうき」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/share-1-settings-data.png" alt="設定の「データ」にある「iCloud どうき」の行" width="600" height="189" loading="lazy"><span class="tap" style="left:4%;top:33%;width:92%;height:59%"></span></figure></li>
+          <li data-step="1-3"><strong>「iCloud で どうきする」</strong>を押します。「どちらの きろくを つかう？」と聞かれたら、<strong>「この たんまつの きろくを つかう」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/share-2-sync.png" alt="「iCloud どうき」の画面と「iCloud で どうきする」ボタン" width="600" height="398" loading="lazy"><span class="tap" style="left:4%;top:80.9%;width:92%;height:16.6%"></span></figure></li>
+        </ol>
+        <div class="note">記録と写真を iCloud に送り終わるまで、しばらくかかります(写真が多いと数分以上)。</div>
+      </li>
+      <li id="same-add">
+        <h3>新しい端末で「じぶんの たんまつを ついかする」を押す</h3>
+        <ol class="sub">
+          <li data-step="2-1">新しい端末が、今の端末と<strong>同じ Apple ID</strong> で iCloud にサインインしていることを確かめます。</li>
+          <li data-step="2-2">App Store でパパママくえすとを入れて開き、最初の画面の<strong>「じぶんの たんまつを ついかする」</strong>を押します。
+            <figure class="shot"><img src="images/papamamaquest/share-6-first-screen.png" alt="最初の画面の「じぶんの たんまつを ついかする」ボタン" width="600" height="1304" loading="lazy"><span class="tap" style="left:4.5%;top:81.8%;width:90.5%;height:6.2%"></span></figure>
+            <div class="warn">「あたらしく ぼうけんを はじめる」は押しません。</div></li>
+          <li data-step="2-3">記録が届いて「あなたは どの なかま？」と出たら、<strong>自分</strong>を押します。</li>
+        </ol>
+        <div class="note">「iCloud に きろくが ないよ」と出たときは、今の端末で送り終わっていないか、Apple ID が違います。少し待ってから、もう一度押します。</div>
+      </li>
+    </ol>
+
+    <h3 class="redo-title" id="same-redo">新しい端末で「あたらしく ぼうけんを はじめる」を押してしまった</h3>
+    <ol class="sub">
+      <li data-step="1">新しい端末で、設定の「データ」の<strong>「iCloud どうき」</strong>→<strong>「iCloud で どうきする」</strong>を押します。</li>
+      <li data-step="2">「どちらの きろくを つかう？」と出たら、<strong>「iCloud の きろくを つかう」</strong>を押します。
+        <figure class="shot"><img src="images/papamamaquest/share-1b-sync-choice.png" alt="「どちらの きろくを つかう？」の画面" width="600" height="725" loading="lazy"><span class="tap" style="left:5%;top:66.2%;width:85%;height:7.5%"></span></figure></li>
+    </ol>
+    <div class="note">新しい端末で作った記録は、今の端末の記録に入れ替わります(作った記録はファイルアプリにバックアップとして残ります)。</div>
+  </div>
+
+  <footer>
+    <nav><a href="./">トップ</a><a href="support.html">サポート・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></nav>
+    © 2026 CHAN-NAKA WORKS
+  </footer>
+</main>
+<script>
+  // 目次: 狭い画面ではつまみで開け閉めし、いま読んでいる所に印を付ける
+  (() => {
+    const toc = document.getElementById('toc'), tab = document.getElementById('toc-tab');
+    const setOpen = (open) => { toc.classList.toggle('open', open); tab.setAttribute('aria-expanded', open); tab.textContent = open ? '閉じる' : '目次'; };
+    tab.addEventListener('click', () => setOpen(!toc.classList.contains('open')));
+    toc.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    const links = [...toc.querySelectorAll('a')];
+    const targets = links.map(a => document.getElementById(a.hash.slice(1)));
+    const mark = () => {
+      let cur = 0;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < 120) cur = i; });
+      links.forEach((a, i) => a.classList.toggle('current', i === cur));
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  })();
+</script>
+</body>
+</html>
