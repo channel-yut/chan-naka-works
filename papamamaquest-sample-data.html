@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サンプルデータで試す(パパママくえすと) | CHAN-NAKA WORKS</title>
+<meta name="description" content="パパママくえすとに、サンプルの家族の記録を読み込んで試す方法です。">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* このページだけの部品(手順) */
+  ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+  ol.steps > li { counter-increment: step; position: relative; padding: 14px 0 14px 44px; border-bottom: 1px solid var(--line); }
+  ol.steps > li:last-child { border-bottom: 0; }
+  ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--link); color: #fff; font-weight: 700; text-align: center; line-height: 30px; }
+  .steps h3 { margin: 2px 0 4px; }
+  .steps p { margin: 4px 0; }
+  .warn { background: color-mix(in srgb, #ff9500 14%, transparent); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 15px; }
+  .warn p { margin: 4px 0; }
+  .dl { display: inline-block; background: var(--link); color: #fff; font-weight: 600; padding: 8px 16px; border-radius: 10px; margin: 4px 0 8px; }
+  .dl:hover { text-decoration: none; opacity: .9; }
+</style>
+</head>
+<body>
+<main>
+  <a class="site" href="./">CHAN-NAKA WORKS</a> › <a href="press.html">メディアの方へ</a>
+  <h1>サンプルデータで試す</h1>
+  <div class="meta">パパママくえすと</div>
+  <p class="lead">サンプルの家族(勇者のソラとハル、なかまのママ・パパ・ばあば)の 1 年分の記録を、アプリに読み込んで試せます。日誌・とくぎ・ワールドマップ・きねんムービーなど、記録がたまってから見られる画面を、すぐにお試しいただけます。</p>
+
+  <div class="doc">
+    <h2>サンプルデータ</h2>
+    <a class="dl" href="press/papamamaquest/papamamaquest-sample.pmqbackup" download>サンプルデータをダウンロード(約 13 MB)</a>
+    <p class="meta">アプリの「バックアップ」のファイル(.pmqbackup)です。写真と名前はすべてサンプルで、実在の家族ではありません(写真は画像生成 AI で作ったものです)。記録の日付は 2026 年 12 月 14 日までです。</p>
+
+    <div class="warn">
+      <p><b>読み込むと、その端末のアプリの記録は、サンプルデータに置き換わります。</b></p>
+      <p>ふだんお使いの記録がある端末では読み込まないでください。試すときは、パパママくえすとを使っていない iPhone・iPad をおすすめします。どうしても同じ端末で試すときは、先に「データを かきだす」で自分の記録を保存しておけば、あとで読み込み直して戻せます。</p>
+    </div>
+
+    <h2>読み込みかた</h2>
+    <ol class="steps">
+      <li>
+        <h3>サンプルデータをダウンロードする</h3>
+        <p>試す iPhone(または iPad)の Safari でこのページを開き、上の「サンプルデータをダウンロード」を押します。「ダウンロードしますか？」と出たら「ダウンロード」を押します。</p>
+        <p class="meta">ファイルは「ファイル」アプリの「ダウンロード」に入ります。パソコンでダウンロードしたときは、AirDrop などで iPhone に送ってください。</p>
+      </li>
+      <li>
+        <h3>アプリを入れて開く</h3>
+        <p>App Store で「パパママくえすと」を入れて開きます。</p>
+        <p><a href="https://apps.apple.com/jp/app/id6845119914">App Store で見る</a></p>
+      </li>
+      <li>
+        <h3>「バックアップから よみこむ」を押す</h3>
+        <p>はじめて開いたときは、最初の画面の「バックアップから よみこむ」を押します。</p>
+        <p class="meta">すでに使い始めているときは、「ゆうしゃ」タブの右上の歯車 →「データ」の「バックアップから よみこむ」です。</p>
+      </li>
+      <li>
+        <h3>ファイルを選ぶ</h3>
+        <p>「ブラウズ」の「ダウンロード」にある「papamamaquest-sample」を押します。</p>
+      </li>
+      <li>
+        <h3>「よみこむ」を押す</h3>
+        <p>「バックアップから よみこみますか？」と出たら、勇者の名前(ソラ・ハル)を確かめて「よみこむ」を押します。少し待つと、サンプルの記録が入ったアプリが開きます。</p>
+      </li>
+    </ol>
+
+    <h2>試したあと</h2>
+    <ul>
+      <li>サンプルの記録を消すときは、「ゆうしゃ」タブの右上の歯車 →「データ」の「ぜんぶの データを けす」を押します。</li>
+      <li>「iCloud どうき」はオンにしないでください。オンにすると、サンプルの記録が iCloud にも送られます。</li>
+      <li>ムービーは「ゆうしゃ」タブの「きねんムービー」から見られます(ソラの 3 さいの誕生日など)。</li>
+    </ul>
+    <p class="meta">バックアップのファイルのくわしい扱いは「<a href="papamamaquest-transfer.html">機種変更で記録を引き継ぐ</a>」の B の手順と同じです。</p>
+
+    <h2>お問い合わせ</h2>
+    <p>うまく読み込めないときは、メールでご連絡ください。<br>
+    メール: <a href="mailto:chan.naka.works@gmail.com">chan.naka.works@gmail.com</a></p>
+  </div>
+
+  <footer>
+    <nav>
+      <a href="./">トップ</a>
+      <a href="press.html">メディアの方へ</a>
+      <a href="support.html">サポート</a>
+    </nav>
+    © 2026 CHAN-NAKA WORKS
+  </footer>
+</main>
+</body>
+</html>
