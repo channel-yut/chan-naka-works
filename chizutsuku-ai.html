@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI にたのむ(ちずつく) | CHAN-NAKA WORKS</title>
+<meta name="description" content="ちずつくの「AI にたのむ」の仕組み、使い方、送るもの、うまくいかないときの確かめ方です。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<main>
+  <p class="site"><a href="./">CHAN-NAKA WORKS</a> › <a href="support.html#chizutsuku">ちずつく</a></p>
+  <h1>AI にたのむ</h1>
+  <p class="lead">ふだんの言葉で頼むと、場所をさがして、スポットやルートの案を作ります。はじめはオフです。</p>
+
+  <div class="doc">
+    <h2>できること</h2>
+    <ul>
+      <li>「清水寺と二年坂を足して、1日目のルートにして」のように、まとめて追加する</li>
+      <li>「京都で2日、お寺とカフェ」のように、日程の案を作る(作る前に、移動手段・エリア・入れたいスポットを聞きます)</li>
+      <li>スポットの種類やひとことを直す、貼ったリンクをスポットにつなぐ</li>
+    </ul>
+    <p>AI が作るのは案です。「この内容で追加」などのボタンを押すまで、マップは変わりません。AI はウェブのページを読みません。場所は Apple の地図でさがすので、営業時間や混み具合などは、ご自身で確かめてください。</p>
+
+    <h2 id="pcc">どこで答えを作るか</h2>
+    <ul>
+      <li><strong>Apple のクラウドの AI(Private Cloud Compute / PCC)</strong>: iOS 27 以降で使います。端末では処理しきれない AI の仕事を、Apple の専用サーバーで行う仕組みです。Apple は、送られた内容を頼みに答えるためだけに使い、保存せず、Apple も見られないと説明しています(<a href="https://security.apple.com/blog/private-cloud-compute/">Apple の技術解説(英語)</a>)。1 日に使える回数に上限があります。追加の料金はかからず、無料で使えます。</li>
+      <li><strong>端末の中の AI</strong>: iOS 26 の端末や、クラウドの AI が使えないときに、対応している端末で使います。頼んだ内容は外へ送りません。</li>
+    </ul>
+    <p>どちらも使えない端末では、「AI にたのむ」は出ません。CHAN-NAKA WORKS のサーバーは通りません。</p>
+
+    <h2 id="setup">使いはじめる</h2>
+    <ol>
+      <li>マップの「AI にたのむ」を押すか、設定の「AI にたのむ」を開きます。</li>
+      <li>送り先と送るものの説明を読み、<strong>「オンにする」</strong>を押します。</li>
+      <li>頼みたいことを書いて送り、案を確かめてから追加します。</li>
+    </ol>
+    <p>使わなくなったら、設定の「AI にたのむ」をオフにします。</p>
+
+    <h2 id="send">クラウドの AI に送るもの</h2>
+    <ul>
+      <li>送る: 頼んだ文とそのマップでの会話、そのマップのスポットの名前・種類・ひとこと、ルートの名前と順、さがした場所の名前と住所、貼ったリンクのページの題名とサイト</li>
+      <li>送らない: 写真と動画、ほかのマップ、リンク先のページの中身</li>
+    </ul>
+    <p>詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+
+    <h2 id="trouble">うまくいかないとき</h2>
+    <details>
+      <summary>「AI にたのむ」が出ません。</summary>
+      <p>端末の Apple Intelligence が使える状態か確かめます(設定アプリの「Apple Intelligence と Siri」)。対応していない端末や地域・言語の設定では使えません。</p>
+    </details>
+    <details>
+      <summary>回数の上限に達したと出ます。</summary>
+      <p>クラウドの AI は、1 日に使える回数が決まっています。画面に時刻が出ていれば、その時刻ごろからまた使えます。</p>
+    </details>
+    <details>
+      <summary>インターネットにつながらないと出ます。</summary>
+      <p>通信できる場所で、もう一度送ってください。場所をさがすときにも通信を使います。</p>
+    </details>
+    <details>
+      <summary>場所が見つからない、違う場所が入ります。</summary>
+      <p>正式な名前や地域の名前を足して頼み直すか、Apple マップでその場所を開き、共有のリンクを貼ってください。違う場所は、案のカードの「×」で外せます。</p>
+    </details>
+    <details>
+      <summary>「AI の答えを読めませんでした」と出ます。</summary>
+      <p>言い方を変えるか、頼みを短く分けて、もう一度送ってください。</p>
+    </details>
+
+  </div>
+
+  <footer>
+    <nav><a href="./">トップ</a><a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav>
+    © 2026 CHAN-NAKA WORKS
+  </footer>
+</main>
+</body>
+</html>
